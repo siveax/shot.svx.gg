@@ -1,0 +1,25 @@
+# IDE-Einstellungen bleiben lokal
+.idea/
+
+# Mac-App: Schriften (laedt App/tools/fonts.sh beim Bauen), Xcode-Benutzerdaten und Build-Ausgabe
+App/.cache/
+App/build/
+**/xcuserdata/
+*.xcuserstate
+DerivedData/
+.DS_Store
+
+# Zugangsdaten und Schluessel nie ins Repo
+.env
+*.key
+*.pem
+*.p8
+*.p12
+
+# Web: Zugangsdaten und Laufzeitdaten nur auf dem Server
+Web/.env
+Web/var/
+
+# OS
+Thumbs.db
+desktop.ini
