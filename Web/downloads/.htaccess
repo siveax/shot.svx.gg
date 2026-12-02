@@ -1,0 +1,2 @@
+# Pakete kommen nur ueber PHP heraus (public/index.php), nie direkt.
+Require all denied

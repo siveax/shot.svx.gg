@@ -1,0 +1,31 @@
+# Projektwurzel der Seite. Das Docroot der Domain zeigt am besten auf ./public.
+# Zeigt es hierher, geht trotzdem jede Anfrage ueber public/index.php: Code,
+# .env und downloads/ sind nie direkt erreichbar.
+
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Let's Encrypt legt Pruefdateien unter .well-known/acme-challenge ab
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+    # Echte Dateien aus public/ (assets/, favicon) direkt
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Alles andere an den Front-Controller
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^ public/index.php [L]
+</IfModule>
+
+# Ohne mod_rewrite lieber gar nichts ausliefern als Code oder .env
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>

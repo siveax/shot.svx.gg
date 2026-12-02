@@ -1,0 +1,48 @@
+# public/ ist das Docroot. Alles andere (.env, src/, views/, downloads/,
+# bootstrap.php) liegt eine Ebene hoeher und ist damit nie erreichbar.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_php.c>
+    php_flag display_errors Off
+</IfModule>
+
+# Punktdateien sperren
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Authorization (Einladungscode beim Update) an PHP weiterreichen
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Downloads nie komprimieren
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/download/
+RewriteRule .* - [E=no-gzip:1]
+
+# Echte Dateien (assets/, favicon) direkt, alles andere an index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|ttf)$">
+        Header set Cache-Control "public, max-age=604800"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+    <FilesMatch "\.ico$">
+        Header set Cache-Control "public, max-age=86400"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType text/javascript .js
+    AddType image/svg+xml .svg
+    AddType image/x-icon .ico
+    AddType font/ttf .ttf
+</IfModule>

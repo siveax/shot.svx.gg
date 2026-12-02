@@ -16,9 +16,15 @@ DerivedData/
 *.p8
 *.p12
 
-# Web: Zugangsdaten und Laufzeitdaten nur auf dem Server
+# Web: Zugangsdaten, Pakete und geladene Schriften nie ins Repo
 Web/.env
 Web/var/
+Web/downloads/*
+!Web/downloads/.htaccess
+Web/public/assets/fonts/
+
+# Quelltext des Upload-Servers: eigenes Repo, nicht hier
+/Server/
 
 # OS
 Thumbs.db

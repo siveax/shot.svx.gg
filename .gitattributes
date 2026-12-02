@@ -1,6 +1,7 @@
 # Quelltext im Repo mit LF, Git wandelt beim Auschecken nach Bedarf um
 * text=auto
 *.png binary
+*.ico binary
 # Skripte und Xcode-Projekt am Mac immer mit LF
 *.sh text eol=lf
 *.pbxproj text eol=lf
