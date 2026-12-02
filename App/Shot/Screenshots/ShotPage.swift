@@ -652,8 +652,14 @@ struct ShotSettingsRows: View {
         }
 
         H2("Upload-Server")
-        Lead("Optional. Ohne Server nimmt Shot auf, bearbeitet, kopiert und sichert; mit Server kommen Hochladen, Links und Kurzlinks dazu. Welche Schnittstelle der Server braucht, steht in der README.")
+        Lead("Optional. Ohne Server nimmt Shot auf, bearbeitet, kopiert und sichert; mit Server kommen Hochladen, Links und Kurzlinks dazu. Den Server hostet jeder selbst: Das Paket und die Anleitung gibt es auf der Seite von Shot.")
         RowGroup {
+            Row("Eigener Server", info: "PHP ab 8.1, keine Datenbank. Adresse und Token aus der Einrichtung kommen in die Felder darunter.") {
+                Button {
+                    if let u = URL(string: AppUpdate.site + "/server") { NSWorkspace.shared.open(u) }
+                } label: { BtnLabel("Anleitung", .open) }
+                    .buttonStyle(.ctl)
+            }
             Row("Server-Adresse", info: "Hierhin gehen Screenshots, Dateien und Texte") {
                 Field("https://...", text: $st.serverUrl) { s.checkServer() }
             }

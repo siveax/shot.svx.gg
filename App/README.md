@@ -16,9 +16,12 @@ Control betrifft.
 - **Tastenkürzel** für das ganze System, frei belegbar. Ein Kürzel, das ein anderes Programm schon hält, zeigt die
   Seite rot.
 - **Menüleiste**: Symbol mit Schnellzugriff. Das Fenster zu schließen beendet die App nicht.
-- **Hochladen (optional)**: Mit einem eigenen Upload-Server lädt Shot Aufnahmen, Dateien und Text hoch, kopiert den
-  Link und kürzt Adressen. Dazu im Finder: Rechtsklick, Dienste, "Mit Shot hochladen". Ohne Server blendet die App
-  alles aus, was hochladen würde.
+- **Hochladen (optional)**: Mit einem eigenen Upload-Server (zum Selbsthosten, Paket und Anleitung unter
+  `https://shot.svx.gg/server`) lädt Shot Aufnahmen, Dateien und Text hoch, kopiert den Link und kürzt Adressen.
+  Dazu im Finder: Rechtsklick, Dienste, "Mit Shot hochladen". Ohne Server blendet die App alles aus, was hochladen
+  würde.
+- **Aktualisierung**: In den Einstellungen unter Info sucht Shot auf `https://shot.svx.gg` nach einer neuen
+  Version und führt zum Download. Nichts installiert sich von selbst.
 
 Vorgaben der Tastenkürzel:
 
@@ -44,7 +47,7 @@ App/
   tools/fonts.sh      lädt Lexend und Lucide beim Bauen mit fester Prüfsumme (nie ins Repo)
   Shot/
     App/          Einstieg (Fenster, Menüleiste), AppModel, Kurzinfo (Hud.swift)
-    Shell/        Hauptfenster mit Seitenleiste, Einstellungen, Schnellzugriff der Menüleiste
+    Shell/        Hauptfenster mit Seitenleiste, Einstellungen, Schnellzugriff der Menüleiste, Suche nach Updates
     Design/       Farben, Schriften, Symbole, Bausteine der Seiten, Menüs, Bewegung
     Screenshots/  Aufnahme, Auswahl, Editor, Verlauf, Tastenkürzel, Upload
     Support/      Schlüsselbund, Datum und Text, Farbreihe der Menüs
@@ -72,10 +75,18 @@ Sicherheit erlaubt werden.
 
 Versionsnummern (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) werden in Xcode gesetzt.
 
+Für die Seite: die exportierte `Shot.app` als ZIP packen und mit `tools/publish-app.ps1` bereitlegen (siehe
+`Web/README.md`). Die Seite bietet sie dann zum Laden an, und Shot meldet die neue Version in den Einstellungen.
+
 ## Upload-Server
 
-Einstellungen, Upload-Server: Adresse und Token. Das Token liegt im Schlüsselbund dieses Macs, nie in einer Datei.
-Shot erwartet diese Schnittstelle, jede Anfrage trägt `Authorization: Bearer <Token>` und bekommt JSON zurück:
+Den Server hostet jeder selbst. Das fertige Paket (PHP ab 8.1, keine Datenbank) und die Einrichtung gibt es unter
+`https://shot.svx.gg/server`; der Quelltext des Servers liegt nicht in diesem Repo. Danach in Shot unter
+Einstellungen, Upload-Server die Adresse und das Token eintragen. Das Token liegt im Schlüsselbund dieses Macs, nie
+in einer Datei.
+
+Wer lieber einen eigenen Server schreibt: Shot erwartet diese Schnittstelle, jede Anfrage trägt
+`Authorization: Bearer <Token>` und bekommt JSON zurück:
 
 | Anfrage | Zweck | Antwort |
 | --- | --- | --- |

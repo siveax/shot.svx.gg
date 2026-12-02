@@ -2,7 +2,8 @@ import SwiftUI
 import AppKit
 
 // Einstellungen: eine Seite, deren Abschnitte nacheinander stehen. Allgemein (Start), dann die Abschnitte der
-// Screenshots (Aufnahme, Toene, Tastenkuerzel, Upload-Server, Verlauf aus ShotSettingsRows), unten Info.
+// Screenshots (Aufnahme, Toene, Tastenkuerzel, Upload-Server, Verlauf aus ShotSettingsRows), unten Info mit der
+// Suche nach einer neuen Version (AppUpdate).
 struct SettingsPage: View {
     @Environment(AppModel.self) private var app
     @State private var tick = 0
@@ -31,6 +32,15 @@ struct SettingsPage: View {
             H2("Info")
             RowGroup {
                 Row("Version", text: AppModel.version)
+                Row("Aktualisierung", status: AppUpdate.shared.text, statusColor: AppUpdate.shared.color) {
+                    if AppUpdate.shared.isAvailable {
+                        Button { AppUpdate.shared.openDownload() } label: { BtnLabel("Laden", .open) }
+                            .buttonStyle(.ctl)
+                    } else {
+                        Button("Jetzt suchen") { AppUpdate.shared.check(force: true) }
+                            .buttonStyle(.ctl)
+                    }
+                }
                 Row("Quelltext", status: "github.com/siveax/shot.svx.gg") {
                     Button {
                         if let u = URL(string: "https://github.com/siveax/shot.svx.gg") { NSWorkspace.shared.open(u) }
@@ -39,5 +49,6 @@ struct SettingsPage: View {
                 }
             }
         }
+        .task { AppUpdate.shared.check() }
     }
 }
